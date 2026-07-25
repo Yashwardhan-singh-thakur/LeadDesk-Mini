@@ -1,7 +1,9 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
-const siteUrl = (process.env.VITE_SITE_URL || "https://leaddesk-mini.vercel.app").replace(/\/$/, "");
+const siteUrl = (
+  process.env.VITE_SITE_URL || "https://leaddesk-mini.vercel.app"
+).replace(/\/$/, "");
 const publicDir = resolve("public");
 const rootDir = resolve(".");
 const lastModified = "2026-07-25";
@@ -10,63 +12,91 @@ const pages = [
   {
     path: "/",
     title: "LeadDesk — Turn project enquiries into clear next steps",
-    description: "LeadDesk is a secure lead management workspace that helps service teams capture qualified enquiries, manage follow-ups, and keep opportunities moving.",
+    description:
+      "LeadDesk is a secure lead management workspace that helps service teams capture qualified enquiries, manage follow-ups, and keep opportunities moving.",
   },
   {
     path: "/about",
     title: "About LeadDesk | LeadDesk",
-    description: "Learn why LeadDesk was designed as a focused, secure lead management workspace for growing service teams.",
+    description:
+      "Learn why LeadDesk was designed as a focused, secure lead management workspace for growing service teams.",
   },
   {
     path: "/contact",
     title: "Contact LeadDesk | LeadDesk",
-    description: "Share your web application or lead management requirements with LeadDesk and start a focused project conversation.",
+    description:
+      "Share your web application or lead management requirements with LeadDesk and start a focused project conversation.",
   },
   {
     path: "/faq",
     title: "LeadDesk FAQ",
-    description: "Answers about LeadDesk lead capture, MongoDB storage, JWT authentication, admin search, lead statuses, privacy, and future expansion.",
+    description:
+      "Answers about LeadDesk lead capture, MongoDB storage, JWT authentication, admin search, lead statuses, privacy, and future expansion.",
   },
   {
     path: "/privacy",
     title: "Privacy Policy | LeadDesk",
-    description: "Read how LeadDesk collects, stores, protects, and uses information submitted through its lead capture form.",
+    description:
+      "Read how LeadDesk collects, stores, protects, and uses information submitted through its lead capture form.",
   },
   {
     path: "/terms",
     title: "Terms & Conditions | LeadDesk",
-    description: "Review the terms that govern use of the LeadDesk lead-capture and administration demonstration.",
+    description:
+      "Review the terms that govern use of the LeadDesk lead-capture and administration demonstration.",
   },
 ];
 
 const privatePages = [
-  { path: "/admin", title: "Lead pipeline | LeadDesk", description: "Protected LeadDesk administration workspace." },
-  { path: "/admin/login", title: "Admin login | LeadDesk", description: "Secure LeadDesk administrator login." },
+  {
+    path: "/admin",
+    title: "Lead pipeline | LeadDesk",
+    description: "Protected LeadDesk administration workspace.",
+  },
+  {
+    path: "/admin/login",
+    title: "Admin login | LeadDesk",
+    description: "Secure LeadDesk administrator login.",
+  },
 ];
 
 const faqs = [
-  ["What is LeadDesk?", "LeadDesk is a lightweight lead-capture and lead-management web application with a searchable administration pipeline."],
-  ["Who is LeadDesk designed for?", "LeadDesk is designed for agencies, freelancers, consultants, studios, and small service teams."],
-  ["Is the admin dashboard protected?", "Yes. LeadDesk uses a database-backed administrator, bcrypt password hashing, and a time-limited JWT in an HttpOnly cookie."],
+  [
+    "What is LeadDesk?",
+    "LeadDesk is a lightweight lead-capture and lead-management web application with a searchable administration pipeline.",
+  ],
+  [
+    "Who is LeadDesk designed for?",
+    "LeadDesk is designed for agencies, freelancers, consultants, studios, and small service teams.",
+  ],
+  [
+    "Is the admin dashboard protected?",
+    "Yes. LeadDesk uses a database-backed administrator, bcrypt password hashing, and a time-limited JWT in an HttpOnly cookie.",
+  ],
 ];
 
 function escapeAttribute(value) {
-  return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
 }
 
 function shell(page, { noindex = false } = {}) {
   const canonical = `${siteUrl}${page.path === "/" ? "" : page.path}`;
-  const structuredData = page.path === "/faq"
-    ? `<script type="application/ld+json">${JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: faqs.map(([question, answer]) => ({
-          "@type": "Question",
-          name: question,
-          acceptedAnswer: { "@type": "Answer", text: answer },
-        })),
-      })}</script>`
-    : "";
+  const structuredData =
+    page.path === "/faq"
+      ? `<script type="application/ld+json">${JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map(([question, answer]) => ({
+            "@type": "Question",
+            name: question,
+            acceptedAnswer: { "@type": "Answer", text: answer },
+          })),
+        })}</script>`
+      : "";
 
   return `<!doctype html>
 <html lang="en" class="scheme-light dark:scheme-dark">
@@ -124,10 +154,16 @@ await Promise.all([
   writeFile(resolve(publicDir, "robots.txt"), robots),
 ]);
 
-for (const page of [...pages.filter((item) => item.path !== "/"), ...privatePages]) {
+for (const page of [
+  ...pages.filter((item) => item.path !== "/"),
+  ...privatePages,
+]) {
   const directory = resolve(rootDir, page.path.slice(1));
   await mkdir(directory, { recursive: true });
-  await writeFile(resolve(directory, "index.html"), shell(page, { noindex: page.path.startsWith("/admin") }));
+  await writeFile(
+    resolve(directory, "index.html"),
+    shell(page, { noindex: page.path.startsWith("/admin") }),
+  );
 }
 
 console.log(`SEO files and route shells generated for ${siteUrl}`);

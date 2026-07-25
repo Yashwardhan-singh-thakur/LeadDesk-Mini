@@ -56,10 +56,15 @@ export const createLead = asyncHandler(async (req, res) => {
 });
 
 export const listLeads = asyncHandler(async (req, res) => {
-  const search = String(req.query.search || "").trim().slice(0, 100);
+  const search = String(req.query.search || "")
+    .trim()
+    .slice(0, 100);
   const status = String(req.query.status || "").trim();
   const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
-  const limit = Math.min(100, Math.max(1, Number.parseInt(req.query.limit, 10) || 25));
+  const limit = Math.min(
+    100,
+    Math.max(1, Number.parseInt(req.query.limit, 10) || 25),
+  );
 
   const filter = {};
 

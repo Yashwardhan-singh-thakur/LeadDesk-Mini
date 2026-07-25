@@ -39,7 +39,7 @@ export function Header() {
           </Link>
           <button
             type="button"
-            className="icon-button md:hidden"
+            className="icon-button "
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-controls="mobile-menu"

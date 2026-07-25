@@ -7,10 +7,18 @@ export function ProtectedRoute({ children }) {
 
   if (checkingSession) {
     return (
-      <main className="grid min-h-screen place-items-center bg-neutral-50 text-neutral-950 dark:bg-neutral-950 dark:text-white" aria-live="polite">
+      <main
+        className="grid min-h-screen place-items-center bg-neutral-50 text-neutral-950 dark:bg-neutral-950 dark:text-white"
+        aria-live="polite"
+      >
         <div className="text-center">
-          <span className="mx-auto block size-7 animate-spin rounded-full border-2 border-neutral-300 border-t-neutral-950 dark:border-neutral-700 dark:border-t-white" aria-hidden="true" />
-          <p className="mt-4 text-sm text-neutral-500">Checking your session…</p>
+          <span
+            className="mx-auto block size-7 animate-spin rounded-full border-2 border-neutral-300 border-t-neutral-950 dark:border-neutral-700 dark:border-t-white"
+            aria-hidden="true"
+          />
+          <p className="mt-4 text-sm text-neutral-500">
+            Checking your session…
+          </p>
         </div>
       </main>
     );

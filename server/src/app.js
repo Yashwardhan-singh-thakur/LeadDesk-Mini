@@ -16,9 +16,7 @@ app.set("trust proxy", 1);
 app.use(
   helmet({
     contentSecurityPolicy:
-      process.env.NODE_ENV === "production"
-        ? undefined
-        : false,
+      process.env.NODE_ENV === "production" ? undefined : false,
   }),
 );
 app.use(express.json({ limit: "20kb" }));

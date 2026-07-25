@@ -3,18 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
-    <meta name="description" content="LeadDesk is a secure, simple lead management workspace for service teams that want to capture, qualify, and progress project enquiries." />
+    <meta
+      name="theme-color"
+      content="#ffffff"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0a0a0a"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="description"
+      content="LeadDesk is a secure, simple lead management workspace for service teams that want to capture, qualify, and progress project enquiries."
+    />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="LeadDesk" />
-    <meta property="og:title" content="LeadDesk — Turn project enquiries into clear next steps" />
-    <meta property="og:description" content="Capture qualified leads, manage follow-ups, and keep every opportunity moving from one focused workspace." />
+    <meta
+      property="og:title"
+      content="LeadDesk — Turn project enquiries into clear next steps"
+    />
+    <meta
+      property="og:description"
+      content="Capture qualified leads, manage follow-ups, and keep every opportunity moving from one focused workspace."
+    />
     <meta property="og:image" content="/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="LeadDesk — Simple lead management for focused teams" />
-    <meta name="twitter:description" content="Capture qualified leads, manage follow-ups, and keep every opportunity moving." />
+    <meta
+      name="twitter:title"
+      content="LeadDesk — Simple lead management for focused teams"
+    />
+    <meta
+      name="twitter:description"
+      content="Capture qualified leads, manage follow-ups, and keep every opportunity moving."
+    />
     <meta name="twitter:image" content="/og-image.png" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -27,7 +50,9 @@
     <script>
       (() => {
         const saved = localStorage.getItem("leaddesk-theme");
-        const dark = saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        const dark =
+          saved === "dark" ||
+          (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches);
         document.documentElement.classList.toggle("dark", dark);
       })();
     </script>
