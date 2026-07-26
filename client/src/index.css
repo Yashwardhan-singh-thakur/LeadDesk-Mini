@@ -463,14 +463,14 @@ a {
 }
 
 @media (max-width: 639px) {
-  .icon-button {
+  .admin-icon-button- {
     width: 100%;
     border-radius: 0.375rem;
   }
 }
 
 @media (min-width: 640px) {
-  .icon-button {
+  .admin-icon-button {
     width: 2.5rem;
     border-radius: 9999px;
   }

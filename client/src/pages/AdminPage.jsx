@@ -217,7 +217,7 @@ export function AdminPage() {
             </div>
             <button
               type="button"
-              className="icon-button justify-self-end sm:justify-self-auto"
+              className="admin-icon-button justify-self-end sm:justify-self-auto"
               onClick={loadLeads}
               aria-label="Refresh leads"
               title="Refresh leads"
