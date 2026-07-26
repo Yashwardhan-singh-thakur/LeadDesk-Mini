@@ -6,14 +6,15 @@ LeadDesk is a production-minded MERN lead-capture application with a public mark
 
 Replace these values after deployment:
 
-- Public site: `https://your-domain.example/`
-- Admin: `https://your-domain.example/admin`
-- GitHub: `https://github.com/your-username/leaddesk-mini`
+- Public site: `https://leaddesk-mini-yashwardhan.vercel.app/`
+- Admin: `https://leaddesk-mini-yashwardhan.vercel.app/admin`
+- GitHub: `https://github.com/Yashwardhan-singh-thakur/LeadDesk-Mini`
 - Loom: `https://www.loom.com/share/your-video-id`
 
 ## Tech stack
 
 ### Frontend
+
 - React 18 + Vite
 - Tailwind CSS v4 using the official `@tailwindcss/vite` plugin
 - React Router
@@ -21,6 +22,7 @@ Replace these values after deployment:
 - Route-specific SEO metadata and JSON-LD
 
 ### Backend
+
 - Node.js + Express
 - MongoDB Atlas + Mongoose
 - Zod server validation
@@ -99,24 +101,24 @@ npm run dev
 
 ### Lead
 
-| Field | Type | Rules |
-|---|---|---|
-| `name` | String | required, trimmed, 2–80 chars |
-| `email` | String | required, lowercase, max 160 |
-| `budget` | Enum | four approved ranges |
-| `message` | String | required, 10–1000 chars |
-| `status` | Enum | New, Contacted, Closed |
-| `source` | String | defaults to public landing page |
-| timestamps | Date | created/updated automatically |
+| Field      | Type   | Rules                           |
+| ---------- | ------ | ------------------------------- |
+| `name`     | String | required, trimmed, 2–80 chars   |
+| `email`    | String | required, lowercase, max 160    |
+| `budget`   | Enum   | four approved ranges            |
+| `message`  | String | required, 10–1000 chars         |
+| `status`   | Enum   | New, Contacted, Closed          |
+| `source`   | String | defaults to public landing page |
+| timestamps | Date   | created/updated automatically   |
 
 Indexes support recent-first listing, email/status lookup, and text-oriented search fields.
 
 ### Admin
 
-| Field | Type | Rules |
-|---|---|---|
-| `name` | String | required |
-| `email` | String | unique, lowercase |
+| Field          | Type   | Rules                                  |
+| -------------- | ------ | -------------------------------------- |
+| `name`         | String | required                               |
+| `email`        | String | unique, lowercase                      |
 | `passwordHash` | String | required, excluded from normal queries |
 
 The bootstrap utility creates the configured admin only when the email does not already exist.
@@ -145,13 +147,24 @@ This keeps the token unavailable to ordinary browser JavaScript and avoids a har
 
 ## Deployment
 
-The simplest reliable path is one Render web service plus MongoDB Atlas. Express serves the built Vite app, keeping the API and secure cookie on the same origin.
+LeadDesk Mini is deployed as two Vercel projects from the same monorepo.
 
-Render settings:
+### Frontend
 
-- Build command: `npm install && npm run install:all && VITE_SITE_URL=$RENDER_EXTERNAL_URL npm run build`
-- Start command: `npm start`
-- Environment variables: all values from `server/.env.example`
+- Platform: Vercel
+- Root directory: `client`
+- Framework: Vite
+- `/api` requests are forwarded to the deployed backend through `client/vercel.json`.
+
+### Backend
+
+- Platform: Vercel
+- Root directory: `server`
+- Runtime: Node.js
+- Database: MongoDB Atlas
+- Authentication: JWT stored in an HttpOnly cookie
+
+This deployment structure keeps the React frontend and Express API independently deployable while preserving same-origin browser API requests through the frontend rewrite.
 
 After deployment:
 
