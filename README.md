@@ -9,7 +9,7 @@ Replace these values after deployment:
 - Public site: `https://leaddesk-mini-yashwardhan.vercel.app/`
 - Admin: `https://leaddesk-mini-yashwardhan.vercel.app/admin`
 - GitHub: `https://github.com/Yashwardhan-singh-thakur/LeadDesk-Mini`
-- Loom: `https://www.loom.com/share/your-video-id`
+- Loom: `https://drive.google.com/file/d/1fr6is0Pz8dr-5n8714fXoiH15pTkDqmj/view?usp=sharing`
 
 ## Tech stack
 

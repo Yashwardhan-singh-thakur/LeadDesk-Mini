@@ -166,6 +166,9 @@ a {
 .dark .button-primary:hover {
   background: #e5e5e5;
 }
+.header-project-button {
+  display: none;
+}
 .button-secondary {
   border: 1px solid #e5e5e5;
   background: white;
@@ -441,5 +444,11 @@ a {
 @media (min-width: 768px) {
   .icon-button.md-hidden-destop {
     display: none !important;
+  }
+}
+
+@media (min-width: 700px) {
+  .header-project-button {
+    display: inline-flex;
   }
 }

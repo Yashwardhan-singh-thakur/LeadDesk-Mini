@@ -34,7 +34,10 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Link className="button-primary hidden sm:inline-flex" to="/contact">
+          <Link
+            className="button-primary hidden md:inline-flex header-project-button"
+            to="/contact"
+          >
             Start a project
           </Link>
           <button
