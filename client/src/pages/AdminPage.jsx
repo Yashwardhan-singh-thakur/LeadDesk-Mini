@@ -167,35 +167,62 @@ export function AdminPage() {
           ))}
         </section>
         <section className="mt-8 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-card dark:border-white/10 dark:bg-neutral-900">
-          <div className="flex flex-col gap-3 border-b border-neutral-200 p-4 dark:border-white/10 sm:flex-row">
-            <label className="relative flex-1">
-              <SearchIcon className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-400" />
+          <div className="grid grid-cols-1 gap-3 border-b border-neutral-200 p-4 dark:border-white/10 sm:grid-cols-[minmax(0,1fr)_11rem_2.5rem] sm:items-center">
+            <label className="relative block min-w-0">
+              <SearchIcon
+                className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-400"
+                aria-hidden="true"
+              />
+
               <span className="sr-only">Search leads</span>
+
               <input
-                className="form-input pl-9"
+                className="form-input search-input"
                 type="search"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Search name, email, or project context"
               />
             </label>
-            <select
-              className="form-input sm:w-44"
-              value={status}
-              onChange={(e) => setStatus(e.target.value)}
-              aria-label="Filter by status"
-            >
-              <option value="">All statuses</option>
-              {statuses.map((item) => (
-                <option key={item}>{item}</option>
-              ))}
-            </select>
+            <div className="relative min-w-0">
+              <select
+                className="form-input status-filter"
+                value={status}
+                onChange={(e) => setStatus(e.target.value)}
+                aria-label="Filter by status"
+              >
+                <option value="">All statuses</option>
+
+                {statuses.map((item) => (
+                  <option key={item} value={item}>
+                    {item}
+                  </option>
+                ))}
+              </select>
+
+              <svg
+                className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-neutral-500"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                aria-hidden="true"
+              >
+                <path
+                  d="m6 8 4 4 4-4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
             <button
-              className="icon-button h-10 w-10"
+              type="button"
+              className="icon-button justify-self-end sm:justify-self-auto"
               onClick={loadLeads}
               aria-label="Refresh leads"
+              title="Refresh leads"
             >
-              <RefreshIcon />
+              <RefreshIcon className="size-4" aria-hidden="true" />
             </button>
           </div>
           {notice && (

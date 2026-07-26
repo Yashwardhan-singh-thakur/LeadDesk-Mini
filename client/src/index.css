@@ -316,6 +316,15 @@ a {
   border-color: white;
   box-shadow: 0 0 0 3px rgb(255 255 255 / 0.1);
 }
+.form-input.search-input {
+  padding-left: 2.25rem;
+}
+.form-input.status-filter {
+  width: 100%;
+  padding-right: 2.5rem;
+  appearance: none;
+  cursor: pointer;
+}
 .text-link {
   color: #2563eb;
   font-weight: 500;
@@ -450,5 +459,19 @@ a {
 @media (min-width: 700px) {
   .header-project-button {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 639px) {
+  .icon-button {
+    width: 100%;
+    border-radius: 0.375rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .icon-button {
+    width: 2.5rem;
+    border-radius: 9999px;
   }
 }
